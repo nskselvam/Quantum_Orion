@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quantum Orion Report</title>
+    <style>
+      :root {
+        --bg: #0b1221;
+        --bg-soft: #121b31;
+        --panel: #101a2f;
+        --line: #253150;
+        --text: #e7ecf8;
+        --text-dim: #9cb0d6;
+        --accent: #2e75ff;
+        --success: #14b86a;
+        --warn: #f59e0b;
+        --danger: #ef4444;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: 'Segoe UI', 'SF Pro Display', 'Helvetica Neue', sans-serif;
+        color: var(--text);
+        background: linear-gradient(135deg, #09101e 0%, #0b1221 45%, #132343 100%);
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: 360px 1fr;
+        min-height: 100vh;
+      }
+
+      .sidebar {
+        border-right: 1px solid var(--line);
+        padding: 24px;
+        background: rgba(10, 18, 35, 0.92);
+      }
+
+      .brand {
+        font-size: 23px;
+        font-weight: 800;
+        letter-spacing: 0.3px;
+      }
+
+      .subtitle {
+        color: var(--text-dim);
+        margin-top: 4px;
+        font-size: 13px;
+      }
+
+      .form {
+        margin-top: 22px;
+        display: grid;
+        gap: 12px;
+      }
+
+      label {
+        display: grid;
+        gap: 6px;
+        font-size: 12px;
+        color: var(--text-dim);
+        text-transform: uppercase;
+        letter-spacing: 0.35px;
+      }
+
+      input {
+        border: 1px solid var(--line);
+        background: var(--bg-soft);
+        color: var(--text);
+        border-radius: 10px;
+        padding: 11px 12px;
+        font-size: 14px;
+      }
+
+      button {
+        margin-top: 6px;
+        border: none;
+        border-radius: 10px;
+        background: var(--accent);
+        color: white;
+        font-size: 14px;
+        font-weight: 700;
+        padding: 12px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        filter: brightness(1.08);
+      }
+
+      .status {
+        margin-top: 10px;
+        font-size: 12px;
+        color: var(--text-dim);
+      }
+
+      .export-grid {
+        margin-top: 6px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .export-btn {
+        margin-top: 0;
+        background: #1b2f57;
+        border: 1px solid #2f4777;
+        padding: 10px;
+        font-size: 12px;
+      }
+
+      .export-btn:hover {
+        background: #23417a;
+      }
+
+      .content {
+        padding: 24px;
+      }
+
+      .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(140px, 1fr));
+        gap: 12px;
+      }
+
+      .card {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: rgba(16, 26, 47, 0.88);
+        padding: 14px;
+      }
+
+      .card .label {
+        color: var(--text-dim);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.35px;
+      }
+
+      .card .value {
+        margin-top: 8px;
+        font-size: 26px;
+        font-weight: 800;
+      }
+
+      .sections {
+        margin-top: 16px;
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: 12px;
+      }
+
+      .map-section {
+        margin-top: 12px;
+      }
+
+      .map-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+
+      .mode-toggle {
+        margin-top: 0;
+        padding: 8px 12px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: #1a2642;
+        color: var(--text);
+        font-size: 12px;
+      }
+
+      .mode-toggle.active {
+        background: var(--accent);
+        border-color: #5fa0ff;
+      }
+
+      #routeMap {
+        height: 320px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+
+      .route-legend {
+        margin-top: 10px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(140px, 1fr));
+        gap: 8px;
+      }
+
+      .route-legend-item {
+        border: 1px solid rgba(156, 176, 214, 0.2);
+        border-radius: 10px;
+        background: rgba(7, 14, 28, 0.6);
+        padding: 8px;
+      }
+
+      .route-legend-head {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 11px;
+        color: var(--text-dim);
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+      }
+
+      .route-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+      }
+
+      .route-legend-body {
+        margin-top: 6px;
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      .panel {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: rgba(16, 26, 47, 0.88);
+        padding: 14px;
+      }
+
+      .panel h3 {
+        margin: 2px 0 12px;
+        font-size: 15px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+
+      th,
+      td {
+        padding: 8px 6px;
+        border-bottom: 1px solid rgba(156, 176, 214, 0.14);
+        text-align: left;
+      }
+
+      th {
+        color: var(--text-dim);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.35px;
+      }
+
+      .rank {
+        font-weight: 700;
+      }
+
+      .mode-bar {
+        margin-top: 6px;
+        display: grid;
+        gap: 8px;
+      }
+
+      .bar-row {
+        display: grid;
+        grid-template-columns: 92px 1fr 58px;
+        align-items: center;
+        gap: 10px;
+        font-size: 12px;
+      }
+
+      .bar {
+        height: 8px;
+        border-radius: 999px;
+        background: #2a3858;
+        overflow: hidden;
+      }
+
+      .bar-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #0ea5e9, #22c55e);
+      }
+
+      .benchmark {
+        margin-top: 12px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(120px, 1fr));
+        gap: 8px;
+      }
+
+      .metric {
+        border: 1px solid rgba(156, 176, 214, 0.18);
+        border-radius: 10px;
+        padding: 10px;
+        background: rgba(7, 14, 28, 0.6);
+      }
+
+      .metric .k {
+        color: var(--text-dim);
+        font-size: 11px;
+      }
+
+      .metric .v {
+        margin-top: 6px;
+        font-size: 15px;
+        font-weight: 700;
+      }
+
+      .ok { color: var(--success); }
+      .warn { color: var(--warn); }
+      .danger { color: var(--danger); }
+
+      .leaflet-container {
+        background: #0f172a;
+      }
+    </style>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="brand">Quantum Orion Report</div>
+        <div class="subtitle">City-Scale Traffic Flow Optimisation</div>
+
+        <div class="form">
+          <label>
+            API Base URL
+            <input id="baseUrl" type="text" />
+          </label>
+
+          <label>
+            Number of Vehicles
+            <input id="vehicleCount" type="number" min="1" max="1000" step="1" />
+          </label>
+
+          <label>
+            Origin (lat,lng)
+            <input id="origin" type="text" />
+          </label>
+
+          <label>
+            Destination (lat,lng)
+            <input id="destination" type="text" />
+          </label>
+
+          <button id="loadBtn">Load Comparison Report</button>
+          <div class="status" id="statusText">Ready.</div>
+
+          <div class="export-grid">
+            <button class="export-btn" id="exportAllBtn">Export All Reports</button>
+            <button class="export-btn" id="exportClassicalBtn">Export Classical Report</button>
+            <button class="export-btn" id="exportHybridBtn">Export Hybrid Report</button>
+            <button class="export-btn" id="exportQuantumBtn">Export Quantum Report</button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="content">
+        <section class="kpi-grid">
+          <div class="card">
+            <div class="label">Analysis Scope</div>
+            <div class="value" id="analysisScope">-</div>
+          </div>
+          <div class="card">
+            <div class="label">Efficiency Score</div>
+            <div class="value" id="efficiency">-</div>
+          </div>
+          <div class="card">
+            <div class="label">Travel Time</div>
+            <div class="value" id="travel">-</div>
+          </div>
+          <div class="card">
+            <div class="label">Avg Congestion</div>
+            <div class="value" id="congestion">-</div>
+          </div>
+        </section>
+
+        <section class="sections">
+          <div class="panel">
+            <h3>Mode Comparison</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Mode</th>
+                  <th>Rank</th>
+                  <th>Efficiency</th>
+                  <th>Travel Time (s)</th>
+                  <th>Congestion</th>
+                  <th>Overlap</th>
+                  <th>Emissions (kg)</th>
+                </tr>
+              </thead>
+              <tbody id="modeTableBody"></tbody>
+            </table>
+
+            <div class="mode-bar" id="modeBars"></div>
+          </div>
+
+          <div class="panel">
+            <h3>Performance Benchmark</h3>
+            <div class="benchmark" id="benchmarkGrid"></div>
+          </div>
+        </section>
+
+        <section class="panel map-section">
+          <h3>Integrated Route Map</h3>
+          <div class="map-toolbar">
+            <button class="mode-toggle" id="showAllRoutes">All Routes</button>
+            <button class="mode-toggle active" id="showClassicalRoute">Classical Route</button>
+            <button class="mode-toggle" id="showHybridRoute">Hybrid Route</button>
+            <button class="mode-toggle" id="showQuantumRoute">Quantum Route</button>
+          </div>
+          <div id="routeMap"></div>
+          <div class="route-legend" id="routeLegend"></div>
+        </section>
+      </main>
+    </div>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="./renderer.js"></script>
+  </body>
+</html>

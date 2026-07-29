@@ -1,0 +1,6 @@
+distance_meters,travel_time_seconds,graph_nodes,graph_edges,traffic_multiplier_hint,target_congestion_score,target_average_speed_kph,target_delay_minutes
+12500,900,4,5,1.05,0.24,54.0,4.2
+29100,1880,4,5,1.15,0.38,43.0,9.8
+43800,2710,5,6,1.20,0.44,39.5,14.6
+72500,3960,5,7,1.32,0.58,31.0,23.4
+98200,5620,6,8,1.48,0.67,27.5,31.8

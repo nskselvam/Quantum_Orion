@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+.venv/
+venv/
+env/
+
+# Django
+db.sqlite3
+backend/db.sqlite3
+
+# Node / JS
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Build / dist artifacts
+dist/
+build/
+out/
+coverage/
+.parcel-cache/
+.next/
+.expo/
+
+# CMake / C++ build outputs
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+compile_commands.json
+
+# Large binaries and packaged apps
+*.dmg
+*.app
+*.exe
+*.dll
+*.so
+*.dylib
+
+# macOS
+.DS_Store

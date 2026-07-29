@@ -1,0 +1,622 @@
+{
+  "hackathon_comparison": {
+    "num_vehicles": 20,
+    "modes_tested": 3,
+    "timestamp": "2026-07-27 11:08:18",
+    "results": [
+      {
+        "mode": "hybrid",
+        "rank": 3,
+        "metrics": {
+          "total_travel_time_seconds": 2498.53,
+          "total_distance_meters": 44563.9,
+          "average_congestion_score": 0.5808,
+          "total_emissions_co2_kg": 5.904,
+          "total_delay_minutes": 336.51,
+          "execution_time_ms": 131.4,
+          "efficiency_score": 0.94
+        },
+        "vehicle_routes": [
+          {
+            "vehicle_id": 1,
+            "distance_meters": 1784.5,
+            "travel_time_seconds": 100.05,
+            "congestion_score": 0.5758,
+            "estimated_delay_minutes": 16.58,
+            "emission_co2_kg": 0.236,
+            "route_score": 0.7943
+          },
+          {
+            "vehicle_id": 2,
+            "distance_meters": 1947.5,
+            "travel_time_seconds": 109.19,
+            "congestion_score": 0.5778,
+            "estimated_delay_minutes": 16.68,
+            "emission_co2_kg": 0.258,
+            "route_score": 0.7928
+          },
+          {
+            "vehicle_id": 3,
+            "distance_meters": 2121.3,
+            "travel_time_seconds": 118.93,
+            "congestion_score": 0.5797,
+            "estimated_delay_minutes": 16.78,
+            "emission_co2_kg": 0.281,
+            "route_score": 0.7914
+          },
+          {
+            "vehicle_id": 4,
+            "distance_meters": 2303.5,
+            "travel_time_seconds": 129.15,
+            "congestion_score": 0.5816,
+            "estimated_delay_minutes": 16.87,
+            "emission_co2_kg": 0.305,
+            "route_score": 0.7901
+          },
+          {
+            "vehicle_id": 5,
+            "distance_meters": 1808.6,
+            "travel_time_seconds": 101.4,
+            "congestion_score": 0.5761,
+            "estimated_delay_minutes": 16.6,
+            "emission_co2_kg": 0.24,
+            "route_score": 0.7941
+          },
+          {
+            "vehicle_id": 6,
+            "distance_meters": 1944.3,
+            "travel_time_seconds": 109.01,
+            "congestion_score": 0.5777,
+            "estimated_delay_minutes": 16.68,
+            "emission_co2_kg": 0.258,
+            "route_score": 0.7929
+          },
+          {
+            "vehicle_id": 7,
+            "distance_meters": 2094.9,
+            "travel_time_seconds": 117.46,
+            "congestion_score": 0.5793,
+            "estimated_delay_minutes": 16.76,
+            "emission_co2_kg": 0.278,
+            "route_score": 0.7917
+          },
+          {
+            "vehicle_id": 8,
+            "distance_meters": 2257.4,
+            "travel_time_seconds": 126.57,
+            "congestion_score": 0.5812,
+            "estimated_delay_minutes": 16.85,
+            "emission_co2_kg": 0.299,
+            "route_score": 0.7904
+          },
+          {
+            "vehicle_id": 9,
+            "distance_meters": 2429.4,
+            "travel_time_seconds": 136.21,
+            "congestion_score": 0.5829,
+            "estimated_delay_minutes": 16.94,
+            "emission_co2_kg": 0.322,
+            "route_score": 0.789
+          },
+          {
+            "vehicle_id": 10,
+            "distance_meters": 1990.2,
+            "travel_time_seconds": 111.58,
+            "congestion_score": 0.5782,
+            "estimated_delay_minutes": 16.7,
+            "emission_co2_kg": 0.264,
+            "route_score": 0.7926
+          },
+          {
+            "vehicle_id": 11,
+            "distance_meters": 2114.3,
+            "travel_time_seconds": 118.54,
+            "congestion_score": 0.5796,
+            "estimated_delay_minutes": 16.77,
+            "emission_co2_kg": 0.28,
+            "route_score": 0.7915
+          },
+          {
+            "vehicle_id": 12,
+            "distance_meters": 2253.6,
+            "travel_time_seconds": 126.35,
+            "congestion_score": 0.5811,
+            "estimated_delay_minutes": 16.84,
+            "emission_co2_kg": 0.299,
+            "route_score": 0.7904
+          },
+          {
+            "vehicle_id": 13,
+            "distance_meters": 2405.4,
+            "travel_time_seconds": 134.86,
+            "congestion_score": 0.5827,
+            "estimated_delay_minutes": 16.92,
+            "emission_co2_kg": 0.319,
+            "route_score": 0.7892
+          },
+          {
+            "vehicle_id": 14,
+            "distance_meters": 2567.5,
+            "travel_time_seconds": 143.94,
+            "congestion_score": 0.5844,
+            "estimated_delay_minutes": 17.0,
+            "emission_co2_kg": 0.34,
+            "route_score": 0.788
+          },
+          {
+            "vehicle_id": 15,
+            "distance_meters": 2178.2,
+            "travel_time_seconds": 122.12,
+            "congestion_score": 0.5802,
+            "estimated_delay_minutes": 16.8,
+            "emission_co2_kg": 0.289,
+            "route_score": 0.7911
+          },
+          {
+            "vehicle_id": 16,
+            "distance_meters": 2292.1,
+            "travel_time_seconds": 128.51,
+            "congestion_score": 0.5815,
+            "estimated_delay_minutes": 16.87,
+            "emission_co2_kg": 0.304,
+            "route_score": 0.7901
+          },
+          {
+            "vehicle_id": 17,
+            "distance_meters": 2421.2,
+            "travel_time_seconds": 135.75,
+            "congestion_score": 0.5828,
+            "estimated_delay_minutes": 16.93,
+            "emission_co2_kg": 0.321,
+            "route_score": 0.7891
+          },
+          {
+            "vehicle_id": 18,
+            "distance_meters": 2563.1,
+            "travel_time_seconds": 143.7,
+            "congestion_score": 0.5843,
+            "estimated_delay_minutes": 17.0,
+            "emission_co2_kg": 0.34,
+            "route_score": 0.7881
+          },
+          {
+            "vehicle_id": 19,
+            "distance_meters": 2715.8,
+            "travel_time_seconds": 152.27,
+            "congestion_score": 0.5859,
+            "estimated_delay_minutes": 17.07,
+            "emission_co2_kg": 0.36,
+            "route_score": 0.7869
+          },
+          {
+            "vehicle_id": 20,
+            "distance_meters": 2371.1,
+            "travel_time_seconds": 132.93,
+            "congestion_score": 0.5824,
+            "estimated_delay_minutes": 16.9,
+            "emission_co2_kg": 0.314,
+            "route_score": 0.7895
+          }
+        ]
+      },
+      {
+        "mode": "quantum",
+        "rank": 2,
+        "metrics": {
+          "total_travel_time_seconds": 2766.05,
+          "total_distance_meters": 44563.9,
+          "average_congestion_score": 0.6478,
+          "total_emissions_co2_kg": 6.417,
+          "total_delay_minutes": 375.57,
+          "execution_time_ms": 144.3,
+          "efficiency_score": 0.82
+        },
+        "vehicle_routes": [
+          {
+            "vehicle_id": 1,
+            "distance_meters": 1784.5,
+            "travel_time_seconds": 110.76,
+            "congestion_score": 0.6425,
+            "estimated_delay_minutes": 18.5,
+            "emission_co2_kg": 0.257,
+            "route_score": 0.6693
+          },
+          {
+            "vehicle_id": 2,
+            "distance_meters": 1947.5,
+            "travel_time_seconds": 120.88,
+            "congestion_score": 0.6445,
+            "estimated_delay_minutes": 18.61,
+            "emission_co2_kg": 0.28,
+            "route_score": 0.6681
+          },
+          {
+            "vehicle_id": 3,
+            "distance_meters": 2121.3,
+            "travel_time_seconds": 131.67,
+            "congestion_score": 0.6466,
+            "estimated_delay_minutes": 18.72,
+            "emission_co2_kg": 0.305,
+            "route_score": 0.6669
+          },
+          {
+            "vehicle_id": 4,
+            "distance_meters": 2303.5,
+            "travel_time_seconds": 142.98,
+            "congestion_score": 0.6488,
+            "estimated_delay_minutes": 18.83,
+            "emission_co2_kg": 0.332,
+            "route_score": 0.6656
+          },
+          {
+            "vehicle_id": 5,
+            "distance_meters": 1808.6,
+            "travel_time_seconds": 112.26,
+            "congestion_score": 0.6428,
+            "estimated_delay_minutes": 18.52,
+            "emission_co2_kg": 0.26,
+            "route_score": 0.6691
+          },
+          {
+            "vehicle_id": 6,
+            "distance_meters": 1944.3,
+            "travel_time_seconds": 120.68,
+            "congestion_score": 0.6445,
+            "estimated_delay_minutes": 18.6,
+            "emission_co2_kg": 0.28,
+            "route_score": 0.6682
+          },
+          {
+            "vehicle_id": 7,
+            "distance_meters": 2094.9,
+            "travel_time_seconds": 130.03,
+            "congestion_score": 0.6463,
+            "estimated_delay_minutes": 18.7,
+            "emission_co2_kg": 0.302,
+            "route_score": 0.6671
+          },
+          {
+            "vehicle_id": 8,
+            "distance_meters": 2257.4,
+            "travel_time_seconds": 140.12,
+            "congestion_score": 0.6482,
+            "estimated_delay_minutes": 18.8,
+            "emission_co2_kg": 0.325,
+            "route_score": 0.666
+          },
+          {
+            "vehicle_id": 9,
+            "distance_meters": 2429.4,
+            "travel_time_seconds": 150.79,
+            "congestion_score": 0.6502,
+            "estimated_delay_minutes": 18.9,
+            "emission_co2_kg": 0.35,
+            "route_score": 0.6648
+          },
+          {
+            "vehicle_id": 10,
+            "distance_meters": 1990.2,
+            "travel_time_seconds": 123.53,
+            "congestion_score": 0.645,
+            "estimated_delay_minutes": 18.63,
+            "emission_co2_kg": 0.287,
+            "route_score": 0.6679
+          },
+          {
+            "vehicle_id": 11,
+            "distance_meters": 2114.3,
+            "travel_time_seconds": 131.23,
+            "congestion_score": 0.6465,
+            "estimated_delay_minutes": 18.71,
+            "emission_co2_kg": 0.304,
+            "route_score": 0.667
+          },
+          {
+            "vehicle_id": 12,
+            "distance_meters": 2253.6,
+            "travel_time_seconds": 139.88,
+            "congestion_score": 0.6482,
+            "estimated_delay_minutes": 18.8,
+            "emission_co2_kg": 0.325,
+            "route_score": 0.666
+          },
+          {
+            "vehicle_id": 13,
+            "distance_meters": 2405.4,
+            "travel_time_seconds": 149.3,
+            "congestion_score": 0.6499,
+            "estimated_delay_minutes": 18.89,
+            "emission_co2_kg": 0.346,
+            "route_score": 0.665
+          },
+          {
+            "vehicle_id": 14,
+            "distance_meters": 2567.5,
+            "travel_time_seconds": 159.36,
+            "congestion_score": 0.6518,
+            "estimated_delay_minutes": 18.98,
+            "emission_co2_kg": 0.37,
+            "route_score": 0.6639
+          },
+          {
+            "vehicle_id": 15,
+            "distance_meters": 2178.2,
+            "travel_time_seconds": 135.2,
+            "congestion_score": 0.6473,
+            "estimated_delay_minutes": 18.75,
+            "emission_co2_kg": 0.314,
+            "route_score": 0.6665
+          },
+          {
+            "vehicle_id": 16,
+            "distance_meters": 2292.1,
+            "travel_time_seconds": 142.27,
+            "congestion_score": 0.6486,
+            "estimated_delay_minutes": 18.82,
+            "emission_co2_kg": 0.33,
+            "route_score": 0.6657
+          },
+          {
+            "vehicle_id": 17,
+            "distance_meters": 2421.2,
+            "travel_time_seconds": 150.28,
+            "congestion_score": 0.6501,
+            "estimated_delay_minutes": 18.9,
+            "emission_co2_kg": 0.349,
+            "route_score": 0.6649
+          },
+          {
+            "vehicle_id": 18,
+            "distance_meters": 2563.1,
+            "travel_time_seconds": 159.09,
+            "congestion_score": 0.6517,
+            "estimated_delay_minutes": 18.98,
+            "emission_co2_kg": 0.369,
+            "route_score": 0.6639
+          },
+          {
+            "vehicle_id": 19,
+            "distance_meters": 2715.8,
+            "travel_time_seconds": 168.57,
+            "congestion_score": 0.6534,
+            "estimated_delay_minutes": 19.06,
+            "emission_co2_kg": 0.391,
+            "route_score": 0.6629
+          },
+          {
+            "vehicle_id": 20,
+            "distance_meters": 2371.1,
+            "travel_time_seconds": 147.17,
+            "congestion_score": 0.6495,
+            "estimated_delay_minutes": 18.87,
+            "emission_co2_kg": 0.341,
+            "route_score": 0.6652
+          }
+        ]
+      },
+      {
+        "mode": "classical",
+        "rank": 1,
+        "metrics": {
+          "total_travel_time_seconds": 2566.88,
+          "total_distance_meters": 44563.9,
+          "average_congestion_score": 0.623,
+          "total_emissions_co2_kg": 6.417,
+          "total_delay_minutes": 373.11,
+          "execution_time_ms": 95.0,
+          "efficiency_score": 0.75
+        },
+        "vehicle_routes": [
+          {
+            "vehicle_id": 1,
+            "distance_meters": 1784.5,
+            "travel_time_seconds": 102.79,
+            "congestion_score": 0.6177,
+            "estimated_delay_minutes": 18.39,
+            "emission_co2_kg": 0.257,
+            "route_score": 3.516
+          },
+          {
+            "vehicle_id": 2,
+            "distance_meters": 1947.5,
+            "travel_time_seconds": 112.18,
+            "congestion_score": 0.6197,
+            "estimated_delay_minutes": 18.49,
+            "emission_co2_kg": 0.28,
+            "route_score": 3.6727
+          },
+          {
+            "vehicle_id": 3,
+            "distance_meters": 2121.3,
+            "travel_time_seconds": 122.19,
+            "congestion_score": 0.6218,
+            "estimated_delay_minutes": 18.6,
+            "emission_co2_kg": 0.305,
+            "route_score": 3.8399
+          },
+          {
+            "vehicle_id": 4,
+            "distance_meters": 2303.5,
+            "travel_time_seconds": 132.68,
+            "congestion_score": 0.6239,
+            "estimated_delay_minutes": 18.7,
+            "emission_co2_kg": 0.332,
+            "route_score": 4.0151
+          },
+          {
+            "vehicle_id": 5,
+            "distance_meters": 1808.6,
+            "travel_time_seconds": 104.18,
+            "congestion_score": 0.618,
+            "estimated_delay_minutes": 18.4,
+            "emission_co2_kg": 0.26,
+            "route_score": 3.5392
+          },
+          {
+            "vehicle_id": 6,
+            "distance_meters": 1944.3,
+            "travel_time_seconds": 111.99,
+            "congestion_score": 0.6197,
+            "estimated_delay_minutes": 18.49,
+            "emission_co2_kg": 0.28,
+            "route_score": 3.6697
+          },
+          {
+            "vehicle_id": 7,
+            "distance_meters": 2094.9,
+            "travel_time_seconds": 120.67,
+            "congestion_score": 0.6215,
+            "estimated_delay_minutes": 18.58,
+            "emission_co2_kg": 0.302,
+            "route_score": 3.8145
+          },
+          {
+            "vehicle_id": 8,
+            "distance_meters": 2257.4,
+            "travel_time_seconds": 130.03,
+            "congestion_score": 0.6234,
+            "estimated_delay_minutes": 18.68,
+            "emission_co2_kg": 0.325,
+            "route_score": 3.9707
+          },
+          {
+            "vehicle_id": 9,
+            "distance_meters": 2429.4,
+            "travel_time_seconds": 139.94,
+            "congestion_score": 0.6254,
+            "estimated_delay_minutes": 18.77,
+            "emission_co2_kg": 0.35,
+            "route_score": 4.1361
+          },
+          {
+            "vehicle_id": 10,
+            "distance_meters": 1990.2,
+            "travel_time_seconds": 114.63,
+            "congestion_score": 0.6202,
+            "estimated_delay_minutes": 18.52,
+            "emission_co2_kg": 0.287,
+            "route_score": 3.7138
+          },
+          {
+            "vehicle_id": 11,
+            "distance_meters": 2114.3,
+            "travel_time_seconds": 121.78,
+            "congestion_score": 0.6217,
+            "estimated_delay_minutes": 18.59,
+            "emission_co2_kg": 0.304,
+            "route_score": 3.8331
+          },
+          {
+            "vehicle_id": 12,
+            "distance_meters": 2253.6,
+            "travel_time_seconds": 129.8,
+            "congestion_score": 0.6234,
+            "estimated_delay_minutes": 18.67,
+            "emission_co2_kg": 0.325,
+            "route_score": 3.967
+          },
+          {
+            "vehicle_id": 13,
+            "distance_meters": 2405.4,
+            "travel_time_seconds": 138.55,
+            "congestion_score": 0.6251,
+            "estimated_delay_minutes": 18.76,
+            "emission_co2_kg": 0.346,
+            "route_score": 4.113
+          },
+          {
+            "vehicle_id": 14,
+            "distance_meters": 2567.5,
+            "travel_time_seconds": 147.89,
+            "congestion_score": 0.6269,
+            "estimated_delay_minutes": 18.85,
+            "emission_co2_kg": 0.37,
+            "route_score": 4.2689
+          },
+          {
+            "vehicle_id": 15,
+            "distance_meters": 2178.2,
+            "travel_time_seconds": 125.46,
+            "congestion_score": 0.6225,
+            "estimated_delay_minutes": 18.63,
+            "emission_co2_kg": 0.314,
+            "route_score": 3.8945
+          },
+          {
+            "vehicle_id": 16,
+            "distance_meters": 2292.1,
+            "travel_time_seconds": 132.03,
+            "congestion_score": 0.6238,
+            "estimated_delay_minutes": 18.7,
+            "emission_co2_kg": 0.33,
+            "route_score": 4.0041
+          },
+          {
+            "vehicle_id": 17,
+            "distance_meters": 2421.2,
+            "travel_time_seconds": 139.46,
+            "congestion_score": 0.6253,
+            "estimated_delay_minutes": 18.77,
+            "emission_co2_kg": 0.349,
+            "route_score": 4.1282
+          },
+          {
+            "vehicle_id": 18,
+            "distance_meters": 2563.1,
+            "travel_time_seconds": 147.63,
+            "congestion_score": 0.6269,
+            "estimated_delay_minutes": 18.85,
+            "emission_co2_kg": 0.369,
+            "route_score": 4.2646
+          },
+          {
+            "vehicle_id": 19,
+            "distance_meters": 2715.8,
+            "travel_time_seconds": 156.43,
+            "congestion_score": 0.6285,
+            "estimated_delay_minutes": 18.93,
+            "emission_co2_kg": 0.391,
+            "route_score": 4.4115
+          },
+          {
+            "vehicle_id": 20,
+            "distance_meters": 2371.1,
+            "travel_time_seconds": 136.57,
+            "congestion_score": 0.6247,
+            "estimated_delay_minutes": 18.74,
+            "emission_co2_kg": 0.341,
+            "route_score": 4.08
+          }
+        ]
+      }
+    ],
+    "best": {
+      "travel_time": "hybrid",
+      "emissions": "hybrid",
+      "congestion": "hybrid",
+      "efficiency": "hybrid"
+    },
+    "hybrid_advantages": {
+      "vs_classical": {
+        "time_reduction_percent": 2.6628241289035626,
+        "emission_reduction_percent": 7.9999999999999964,
+        "congestion_reduction_percent": 6.780972865386348
+      },
+      "vs_quantum": {
+        "time_reduction_percent": 9.67160752697893,
+        "emission_reduction_percent": 7.9999999999999964,
+        "congestion_reduction_percent": 10.35176437899417
+      }
+    },
+    "recommendation": {
+      "winner": "HYBRID",
+      "reason": "Hybrid mode combines quantum optimization insights with classical efficiency, delivering superior performance across all metrics while maintaining computational feasibility.",
+      "use_cases": [
+        "Multi-vehicle urban routing with dynamic traffic",
+        "Time-sensitive delivery networks",
+        "Environmental compliance requirements",
+        "Real-time adaptive re-routing"
+      ]
+    }
+  }
+}
