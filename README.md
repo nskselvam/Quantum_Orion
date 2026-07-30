@@ -305,3 +305,6 @@ React Native → Django API → C++ Route Engine → C++ ML Engine → Quantum E
 - 🚧 Hybrid comparison dashboard
 
 Quantum Orion demonstrates how classical optimization, machine learning, and quantum computing can be integrated into a single smart-city traffic management platform capable of solving complex routing problems in real time.
+
+
+cd /Users/sudharsans/Quantum_Orion/backend && source ../.venv/bin/activate && python manage.py runserver 0.0.0.0:8000

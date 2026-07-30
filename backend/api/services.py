@@ -5,10 +5,20 @@ from time import perf_counter
 from typing import Any
 from uuid import uuid4
 
+from api.models import SystemSnapshot
+from api.serializers import SystemSnapshotSerializer
 from cpp.services import get_cpp_route_cli_path, run_cpp_route_solver
 from ml.services import get_ml_predictor_path, predict_traffic
 from quantum.services import solve_qubo
-from routing.models import RouteCandidate, RouteRequest
+from routing.models import RoadSnapshot, RouteCandidate, RouteRequest, VehicleSnapshot
+from routing.serializers import RoadSnapshotSerializer, RouteCandidateSerializer, RouteRequestSerializer, VehicleSnapshotSerializer
+
+
+def _route_mode_to_optimization_mode(mode: str) -> str:
+    normalized = mode.lower().strip()
+    if normalized in {'classical', 'quantum', 'hybrid'}:
+        return normalized
+    return 'hybrid'
 
 
 def get_dependency_status() -> dict[str, Any]:
@@ -28,6 +38,253 @@ def get_dependency_status() -> dict[str, Any]:
             'path': 'python-package',
             'available': True,
         },
+    }
+
+
+def get_latest_route_request_payload() -> dict[str, Any]:
+    latest_request = RouteRequest.objects.order_by('-created_at').first()
+    if not latest_request:
+        return {'service': 'routing', 'status': 'empty', 'candidates': []}
+
+    candidates = latest_request.candidates.all()
+    best_candidate = candidates.first() if candidates.exists() else None
+
+    return {
+        'service': 'routing',
+        'request': RouteRequestSerializer(latest_request).data,
+        'candidates': RouteCandidateSerializer(candidates, many=True).data,
+        'summary': {
+            'request_id': latest_request.id,
+            'candidate_count': candidates.count(),
+            'best_candidate': RouteCandidateSerializer(best_candidate).data if best_candidate else None,
+        },
+    }
+
+
+def build_backend_routes_payload(request_data: dict[str, Any]) -> dict[str, Any]:
+    route_payload = run_quantum_route_payload(request_data)
+    cpp_payload = route_payload['cpp']
+    candidates = cpp_payload.get('candidates', [])
+
+    route_summaries = []
+    for index, candidate in enumerate(candidates[:3]):
+        route_summaries.append(
+            {
+                'distanceMeters': float(candidate.get('distance_meters', cpp_payload['distance_meters'])),
+                'durationSeconds': float(candidate.get('travel_time_seconds', cpp_payload['travel_time_seconds'])),
+                'roadType': 'arterial' if index == 0 else 'collector' if index == 1 else 'local',
+                'profile': str(request_data.get('profile', 'driving')),
+                'coordinates': route_payload['coordinates'],
+            }
+        )
+
+    if not route_summaries:
+        route_summaries.append(
+            {
+                'distanceMeters': float(cpp_payload['distance_meters']),
+                'durationSeconds': float(cpp_payload['travel_time_seconds']),
+                'roadType': 'arterial',
+                'profile': str(request_data.get('profile', 'driving')),
+                'coordinates': route_payload['coordinates'],
+            }
+        )
+
+    return {
+        'source': str(request_data.get('source', 'backend')),
+        'routeId': route_payload['routeId'],
+        'routes': route_summaries,
+        'optimizedRoute': route_summaries[0],
+        'optimizationMode': _route_mode_to_optimization_mode(str(request_data.get('mode', 'hybrid'))),
+        'quantum': route_payload['quantum'],
+    }
+
+
+def _generate_vehicle_snapshots(route_coordinates: list[dict[str, float]], vehicle_count: int, mode: str, destination_label: str) -> list[dict[str, Any]]:
+    if not route_coordinates:
+        return []
+
+    snapshots = []
+    route_length = len(route_coordinates)
+    for index in range(vehicle_count):
+        coordinate = route_coordinates[index % route_length]
+        congestion_factor = 0.3 + ((index % 7) * 0.08)
+        if mode == 'classical':
+            congestion_factor += 0.1
+        elif mode == 'quantum':
+            congestion_factor -= 0.03
+
+        snapshots.append(
+            {
+                'vehicle_id': f'vehicle-{index + 1}',
+                'latitude': float(coordinate['latitude']),
+                'longitude': float(coordinate['longitude']),
+                'speed_kph': round(24 + (1 - min(0.95, congestion_factor)) * 40, 2),
+                'heading': float((index * 23) % 360),
+                'route_progress': round(index / max(vehicle_count, 1), 4),
+                'destination_label': destination_label,
+                'traffic_status': 'queued' if congestion_factor >= 0.8 else 'stopped' if congestion_factor >= 0.65 else 'moving',
+            }
+        )
+
+    return snapshots
+
+
+def _generate_road_snapshots(route_coordinates: list[dict[str, float]], mode: str) -> list[dict[str, Any]]:
+    if len(route_coordinates) < 2:
+        return []
+
+    roads = []
+    for index in range(len(route_coordinates) - 1):
+        start = route_coordinates[index]
+        end = route_coordinates[index + 1]
+        congestion = min(0.95, 0.22 + index * 0.11 + (0.08 if mode == 'classical' else -0.02 if mode == 'quantum' else 0.0))
+        condition = 'red' if congestion > 0.75 else 'orange' if congestion > 0.55 else 'yellow' if congestion > 0.35 else 'green'
+        roads.append(
+            {
+                'road_id': f'road-{index + 1}',
+                'vehicle_count': int(4 + congestion * 16),
+                'capacity': 28,
+                'congestion_level': round(congestion, 4),
+                'average_speed_kph': round(max(10.0, 46 - congestion * 24), 2),
+                'estimated_travel_time_minutes': round(2 + congestion * 4.2, 2),
+                'carbon_emission_kg': round(0.14 + congestion * 0.28, 3),
+                'condition': condition,
+                'coordinates': [start, end],
+            }
+        )
+
+    return roads
+
+
+def build_backend_simulation_snapshot(request_data: dict[str, Any]) -> dict[str, Any]:
+    routes_payload = build_backend_routes_payload(request_data)
+    route_coordinates = routes_payload['optimizedRoute']['coordinates']
+    mode = routes_payload['optimizationMode']
+    destination_label = str(request_data.get('destinationLabel', 'Destination'))
+
+    vehicle_snapshots = _generate_vehicle_snapshots(route_coordinates, 20, mode, destination_label)
+    road_snapshots = _generate_road_snapshots(route_coordinates, mode)
+
+    if not road_snapshots:
+        road_snapshots = [
+            {
+                'road_id': 'road-1',
+                'vehicle_count': len(vehicle_snapshots),
+                'capacity': 28,
+                'congestion_level': 0.42,
+                'average_speed_kph': 31.0,
+                'estimated_travel_time_minutes': 8.5,
+                'carbon_emission_kg': 0.31,
+                'condition': 'yellow',
+                'coordinates': route_coordinates[:2],
+            }
+        ]
+
+    active_vehicles = len(vehicle_snapshots)
+    average_speed = sum(entry['speed_kph'] for entry in vehicle_snapshots) / max(active_vehicles, 1)
+    congestion = sum(entry['congestion_level'] for entry in road_snapshots) / max(len(road_snapshots), 1)
+    road_utilization = sum((entry['vehicle_count'] / max(entry['capacity'], 1)) for entry in road_snapshots) / max(len(road_snapshots), 1) * 100
+    carbon = sum(entry['carbon_emission_kg'] for entry in road_snapshots)
+
+    system_snapshot = SystemSnapshot.objects.create(
+        active_vehicles=active_vehicles,
+        average_speed_kph=round(average_speed, 2),
+        average_travel_time_minutes=18.0,
+        congestion_score=round(congestion, 4),
+        road_utilization_percent=round(min(99.0, road_utilization), 2),
+        carbon_emissions_kg=round(carbon, 3),
+        optimization_mode=mode,
+        system_status='running',
+    )
+
+    road_objects = [
+        RoadSnapshot.objects.create(
+            road_id=snapshot['road_id'],
+            vehicle_count=snapshot['vehicle_count'],
+            capacity=snapshot['capacity'],
+            congestion_level=snapshot['congestion_level'],
+            average_speed_kph=snapshot['average_speed_kph'],
+            estimated_travel_time_minutes=snapshot['estimated_travel_time_minutes'],
+            carbon_emission_kg=snapshot['carbon_emission_kg'],
+            condition=snapshot['condition'],
+        )
+        for snapshot in road_snapshots
+    ]
+
+    vehicle_objects = [
+        VehicleSnapshot.objects.create(
+            vehicle_id=snapshot['vehicle_id'],
+            latitude=snapshot['latitude'],
+            longitude=snapshot['longitude'],
+            speed_kph=snapshot['speed_kph'],
+            heading=snapshot['heading'],
+            route_progress=snapshot['route_progress'],
+            destination_label=snapshot['destination_label'],
+            traffic_status=snapshot['traffic_status'],
+        )
+        for snapshot in vehicle_snapshots
+    ]
+
+    return {
+        'simulationId': routes_payload['routeId'],
+        'vehicles': VehicleSnapshotSerializer(vehicle_objects, many=True).data,
+        'roads': RoadSnapshotSerializer(road_objects, many=True).data,
+        'traffic': SystemSnapshotSerializer(system_snapshot).data,
+        'optimizationMode': mode,
+    }
+
+
+def get_latest_vehicle_snapshots() -> list[dict[str, Any]]:
+    latest_entries = []
+    seen: set[str] = set()
+    for entry in VehicleSnapshot.objects.order_by('vehicle_id', '-created_at'):
+        if entry.vehicle_id in seen:
+            continue
+        seen.add(entry.vehicle_id)
+        latest_entries.append(entry)
+    return VehicleSnapshotSerializer(latest_entries, many=True).data
+
+
+def get_latest_road_snapshots() -> list[dict[str, Any]]:
+    latest_entries = []
+    seen: set[str] = set()
+    for entry in RoadSnapshot.objects.order_by('road_id', '-created_at'):
+        if entry.road_id in seen:
+            continue
+        seen.add(entry.road_id)
+        latest_entries.append(entry)
+    return RoadSnapshotSerializer(latest_entries, many=True).data
+
+
+def get_latest_traffic_snapshot() -> dict[str, Any] | None:
+    snapshot = SystemSnapshot.objects.order_by('-created_at').first()
+    if not snapshot:
+        return None
+
+    return SystemSnapshotSerializer(snapshot).data
+
+
+def get_backend_statistics_payload() -> dict[str, Any]:
+    snapshot = SystemSnapshot.objects.order_by('-created_at').first()
+    if snapshot:
+        return {
+            'activeVehicles': snapshot.active_vehicles,
+            'averageSpeedKph': snapshot.average_speed_kph,
+            'averageTravelTimeMinutes': snapshot.average_travel_time_minutes,
+            'totalCongestion': snapshot.congestion_score,
+            'roadUtilizationPercent': snapshot.road_utilization_percent,
+            'carbonEmissionsKg': snapshot.carbon_emissions_kg,
+            'optimizationMode': snapshot.optimization_mode,
+        }
+
+    return {
+        'activeVehicles': 0,
+        'averageSpeedKph': 0,
+        'averageTravelTimeMinutes': 0,
+        'totalCongestion': 0,
+        'roadUtilizationPercent': 0,
+        'carbonEmissionsKg': 0,
+        'optimizationMode': 'hybrid',
     }
 
 

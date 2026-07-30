@@ -468,6 +468,10 @@ async function loadComparison() {
       destination,
     });
 
+    if (payload._resolvedBaseUrl) {
+      document.getElementById('baseUrl').value = payload._resolvedBaseUrl;
+    }
+
     state.comparisonPayload = payload;
     state.modeRoutes = payload.comparison?.mode_routes || {};
 
