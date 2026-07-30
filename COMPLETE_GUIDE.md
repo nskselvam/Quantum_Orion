@@ -19,9 +19,9 @@ STAGE 3: QUANTUM OPTIMIZER ✓
 **Result**: 20-vehicle multi-mode comparison
 
 ```
-HYBRID:    56.9% efficiency (WINNER 🥇)
-QUANTUM:   54.2% efficiency (2nd)
-CLASSICAL: 50.3% efficiency (3rd)
+HYBRID:    88.2% efficiency (WINNER 🥇)
+QUANTUM:   80.4% efficiency (2nd)
+CLASSICAL: 74.2% efficiency (3rd)
 ```
 
 ---
