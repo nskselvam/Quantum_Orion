@@ -1,0 +1,34 @@
+{
+  "created_at_utc": "20260730T101235Z",
+  "config": {
+    "runs": 2,
+    "vehicles": 10,
+    "max_routes": 4,
+    "seed": 20260730,
+    "quantum_mode": "qaoa",
+    "origin": {
+      "latitude": 13.0815,
+      "longitude": 80.2745
+    },
+    "destination": {
+      "latitude": 13.0908,
+      "longitude": 80.2862
+    }
+  },
+  "artifacts": [
+    {
+      "run": 1,
+      "seed": 20260730,
+      "winner": null,
+      "file": "run_001.json",
+      "sha256": "6ae2a27d628699e8076e6dd61f12408fe210da3b9cce253de2dbe6740faa6431"
+    },
+    {
+      "run": 2,
+      "seed": 20260731,
+      "winner": null,
+      "file": "run_002.json",
+      "sha256": "ec3149240b98cab34b4d886f2dd32a4e2c71667c106cba35087e46135028ea5c"
+    }
+  ]
+}

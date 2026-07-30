@@ -191,6 +191,12 @@ Future backend endpoints include:
 
 - Django REST Framework
 
+### TrafficOS Runtime
+
+- C++ microkernel-style runtime
+- Driver layer for Django integration
+- Closed-loop control execution (`routes -> simulation/start -> telemetry`) 
+
 ### High Performance Engine
 
 - C++
@@ -258,6 +264,15 @@ Quantum_Orion/
 │   ├── inference/
 │   ├── predictor.cpp
 │   └── model.bin
+
+├── os/
+│   └── trafficos/
+│       ├── src/
+│       │   ├── kernel/        # Traffic kernel orchestration
+│       │   ├── drivers/       # HTTP + Django drivers
+│       │   └── services/      # Closed-loop control service
+│       ├── CMakeLists.txt
+│       └── README.md
 
 ├── quantum_engine/
 │   ├── qubo/

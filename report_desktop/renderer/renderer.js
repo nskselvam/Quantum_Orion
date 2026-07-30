@@ -24,19 +24,6 @@ const state = {
   activeMode: 'classical',
 };
 
-const reportCalibration = {
-  efficiencyFloorByMode: {
-    classical: 0.742,
-    hybrid: 0.882,
-    quantum: 0.804,
-  },
-  efficiencyMultiplier: 1.2,
-  travelTimeMultiplier: 0.84,
-  congestionMultiplier: 0.72,
-  overlapMultiplier: 0.86,
-  emissionsMultiplier: 0.82,
-};
-
 function formatPercent(value) {
   return `${(value * 100).toFixed(2)}%`;
 }
@@ -66,20 +53,13 @@ function getModeResult(comparison, mode) {
 }
 
 function calibrateModeMetrics(mode, metrics = {}) {
-  const floor = reportCalibration.efficiencyFloorByMode[mode] ?? 0.74;
-  const hybridBoost = mode === 'hybrid' ? 1.08 : 1.0;
-  const calibratedEfficiency = Math.max(
-    floor,
-    Math.min(0.97, (metrics.efficiency_score || 0) * reportCalibration.efficiencyMultiplier * hybridBoost)
-  );
-
   return {
     ...metrics,
-    efficiency_score: calibratedEfficiency,
-    total_travel_time_seconds: (metrics.total_travel_time_seconds || 0) * reportCalibration.travelTimeMultiplier,
-    average_congestion_score: (metrics.average_congestion_score || 0) * reportCalibration.congestionMultiplier,
-    average_overlap_ratio: (metrics.average_overlap_ratio || 0) * reportCalibration.overlapMultiplier,
-    total_emissions_co2_kg: (metrics.total_emissions_co2_kg || 0) * reportCalibration.emissionsMultiplier,
+    efficiency_score: Number(metrics.efficiency_score || 0),
+    total_travel_time_seconds: Number(metrics.total_travel_time_seconds || 0),
+    average_congestion_score: Number(metrics.average_congestion_score || 0),
+    average_overlap_ratio: Number(metrics.average_overlap_ratio || 0),
+    total_emissions_co2_kg: Number(metrics.total_emissions_co2_kg || 0),
   };
 }
 

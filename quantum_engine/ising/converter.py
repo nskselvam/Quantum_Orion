@@ -20,7 +20,8 @@ def qubo_to_ising(model: QuboModel) -> IsingModel:
 
     for row in range(size):
         h[row] += model.matrix[row][row] / 2.0
-        offset += model.matrix[row][row] / 4.0
+        # For x=(1+s)/2, the diagonal Qii*x_i contributes Qii/2 to the constant term.
+        offset += model.matrix[row][row] / 2.0
 
         for column in range(row + 1, size):
             coupling = model.matrix[row][column]

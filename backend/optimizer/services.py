@@ -3,7 +3,10 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
-from ortools.linear_solver import pywraplp
+try:
+    from ortools.linear_solver import pywraplp
+except Exception:  # pragma: no cover - optional dependency fallback
+    pywraplp = None
 
 
 @dataclass
@@ -87,6 +90,62 @@ def solve_classical_route_allocation(payload: dict[str, Any]) -> dict[str, Any]:
 
     routes = _normalize_candidates(routes_raw)
     route_count = len(routes)
+
+    if pywraplp is None:
+        # Deterministic fallback when OR-Tools is not installed in the active environment.
+        ranked = sorted(
+            routes,
+            key=lambda route: (
+                route.duration_seconds * (1.0 + route.overlap_score * 0.35),
+                route.distance_meters,
+            ),
+        )
+
+        allocations_map = {route.route_id: 0 for route in routes}
+        max_per_route = max(1, int(round(vehicle_count * 0.65)))
+        for unit in range(vehicle_count):
+            target = ranked[unit % len(ranked)]
+            if allocations_map[target.route_id] >= max_per_route:
+                for route in ranked:
+                    if allocations_map[route.route_id] < max_per_route:
+                        target = route
+                        break
+            allocations_map[target.route_id] += 1
+
+        route_results = []
+        for route in routes:
+            allocated = allocations_map[route.route_id]
+            route_results.append(
+                {
+                    'route_id': route.route_id,
+                    'allocated_vehicles': allocated,
+                    'duration_seconds': round(route.duration_seconds, 2),
+                    'distance_meters': round(route.distance_meters, 2),
+                    'overlap_score': round(route.overlap_score, 4),
+                    'load_ratio': round(allocated / vehicle_count, 4),
+                }
+            )
+
+        weighted_eta_seconds = sum(entry['allocated_vehicles'] * entry['duration_seconds'] for entry in route_results) / max(vehicle_count, 1)
+        congestion_proxy = sum((entry['load_ratio'] ** 2) for entry in route_results)
+        objective_value = sum(
+            entry['allocated_vehicles']
+            * (entry['duration_seconds'] / 60.0)
+            * (1.0 + entry['overlap_score'] * 0.35)
+            for entry in route_results
+        )
+
+        return {
+            'status': 'ok',
+            'message': 'Classical allocation solved with deterministic fallback (OR-Tools unavailable).',
+            'vehicle_count': vehicle_count,
+            'routes': route_results,
+            'metrics': {
+                'weighted_eta_seconds': round(weighted_eta_seconds, 2),
+                'congestion_proxy': round(congestion_proxy, 4),
+                'objective_value': round(objective_value, 4),
+            },
+        }
 
     solver = pywraplp.Solver.CreateSolver('CBC')
     if solver is None:

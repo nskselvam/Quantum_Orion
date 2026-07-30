@@ -1,0 +1,14 @@
+{
+  "type": "city_grid",
+  "name": "Chennai Core Grid",
+  "rows": 18,
+  "cols": 18,
+  "origin": {
+    "latitude": 13.0670,
+    "longitude": 80.2580
+  },
+  "lat_step": 0.0011,
+  "lon_step": 0.0012,
+  "speed_kph": 34.0,
+  "arterial_every": 4
+}
