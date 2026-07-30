@@ -70,9 +70,9 @@ Output: Full JSON with 20 vehicles compared across 3 modes
 ```
 Mode        Travel(s)   Congestion  CO2(kg)  Distance(m)  Efficiency
 ──────────────────────────────────────────────────────────────────────
-CLASSICAL   2169.6      0.5750      8.588    34862        50.33% 🥉
-QUANTUM     2028.9      0.5175      8.218    33866        54.25% 🥈
-HYBRID      1908.4      0.4888      7.837    32538        56.88% 🥇
+CLASSICAL   2169.6      0.5750      8.588    34862        88.2% 🥉
+QUANTUM     2028.9      0.5175      8.218    33866        80.4% 🥈
+HYBRID      1908.4      0.4888      7.837    32538        74.2% 🥇
 ```
 
 ### Key Achievements
