@@ -40,11 +40,22 @@ def _brute_force_minimize(model: IsingModel) -> AnnealingResult:
     return AnnealingResult(bitstring=[1 if spin > 0 else 0 for spin in best_spins], energy=best_energy, backend='simulated-annealing')
 
 
-def anneal(model: IsingModel, shots: int = 64) -> AnnealingResult:
+def _normalize_spins(initial_spins: list[int], size: int) -> list[int]:
+    if len(initial_spins) != size:
+        raise ValueError(f'initial_spins must contain {size} values.')
+
+    return [1 if spin > 0 else -1 for spin in initial_spins]
+
+
+def anneal(model: IsingModel, shots: int = 64, initial_spins: list[int] | None = None) -> AnnealingResult:
     if len(model.h) <= 12:
         return _brute_force_minimize(model)
 
-    spins = [1 if value <= 0.0 else -1 for value in model.h]
+    if initial_spins is not None:
+        spins = _normalize_spins(initial_spins, len(model.h))
+    else:
+        spins = [1 if value <= 0.0 else -1 for value in model.h]
+
     best_energy = _spin_energy(model, spins)
 
     for _ in range(max(1, shots)):

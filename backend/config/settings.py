@@ -10,6 +10,9 @@ load_dotenv(BASE_DIR / '.env')
 SECRET_KEY = os.getenv('DJANGO_SECRET_KEY', 'django-insecure-quantum-orion-dev-key')
 DEBUG = os.getenv('DJANGO_DEBUG', '1') == '1'
 
+if not DEBUG and SECRET_KEY == 'django-insecure-quantum-orion-dev-key':
+    raise RuntimeError('DJANGO_SECRET_KEY must be set in production.')
+
 raw_allowed_hosts = [host.strip() for host in os.getenv('DJANGO_ALLOWED_HOSTS', '').split(',') if host.strip()]
 if DEBUG:
     # Expo and device testing hit Django using LAN IPs (for example 192.168.x.x).
@@ -78,13 +81,16 @@ def _database_from_url(database_url: str):
 
 DATABASE_URL = os.getenv('DJANGO_DATABASE_URL', '').strip()
 
+if not DEBUG and not DATABASE_URL.startswith('postgres'):
+    raise RuntimeError('DJANGO_DATABASE_URL must point to PostgreSQL in production.')
+
+database_default = _database_from_url(DATABASE_URL) if DATABASE_URL.startswith('postgres') else {
+    'ENGINE': 'django.db.backends.sqlite3',
+    'NAME': BASE_DIR / 'db.sqlite3',
+}
+
 DATABASES = {
-    'default': _database_from_url(DATABASE_URL)
-    if DATABASE_URL.startswith('postgres')
-    else {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
+    'default': database_default
 }
 
 AUTH_PASSWORD_VALIDATORS = [
@@ -102,7 +108,11 @@ USE_TZ = True
 STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-CORS_ALLOW_ALL_ORIGINS = True
+cors_allow_all_origins = os.getenv('DJANGO_CORS_ALLOW_ALL_ORIGINS', '').strip()
+if cors_allow_all_origins:
+    CORS_ALLOW_ALL_ORIGINS = cors_allow_all_origins == '1'
+else:
+    CORS_ALLOW_ALL_ORIGINS = DEBUG
 REST_FRAMEWORK = {
     'DEFAULT_PERMISSION_CLASSES': [
         'rest_framework.permissions.AllowAny',

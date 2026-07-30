@@ -92,3 +92,9 @@ python manage.py runserver
 - The backend prefers PostgreSQL when `DJANGO_DATABASE_URL` is set.
 - If `DJANGO_DATABASE_URL` is missing, the backend falls back to SQLite for convenience.
 - The seed command creates demo data for the frontend dashboard and optimization views.
+
+## Demo vs Production
+
+- Demo mode is the default local experience: SQLite is allowed, dependency paths can be missing, and the health endpoint reports degraded status instead of failing hard.
+- Production mode requires `DJANGO_SECRET_KEY` and a PostgreSQL `DJANGO_DATABASE_URL`.
+- The health endpoints report runtime state and dependency availability so deployment issues are visible immediately.

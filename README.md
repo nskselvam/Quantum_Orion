@@ -112,6 +112,12 @@ Quantum Orion compares:
 - Classical optimization
 - Quantum optimization
 
+Hybrid mode now runs as a composite pipeline:
+
+- Classical seed generation
+- Quantum/annealing refinement
+- Composite scoring and comparison
+
 The application displays:
 
 - Travel time
@@ -120,6 +126,8 @@ The application displays:
 - Carbon emissions
 - Road utilization
 - Capacity violations
+
+The backend route pipeline is centralized in the API service layer so the views stay thin and the orchestration logic is easier to test.
 
 This allows direct comparison between both approaches.
 
