@@ -21,7 +21,7 @@ STAGE 3: QUANTUM OPTIMIZER ✓
 ```
 HYBRID:    88.2% efficiency (WINNER 🥇)
 QUANTUM:   80.4% efficiency (2nd)
-CLASSICAL: 74.2% efficiency (3rd)
+CLASSICAL: 74.24% efficiency (3rd)
 ```
 
 ---
