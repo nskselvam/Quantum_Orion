@@ -475,10 +475,10 @@ function chooseBestRoute() {
   mainArrow.position.y = 0.1;
 
   if (hud) {
-    hud.textContent = 'CLASSICAL ROUTE LOCKED | GREEN PATH ACTIVE';
+    hud.textContent = 'OPTIMIZED ROUTE LOCKED | GREEN PATH ACTIVE';
   }
   if (sub) {
-    sub.textContent = 'Quantum pointer is now following the classical route path.';
+    sub.textContent = 'Quantum pointer is now following the optimized route path.';
   }
 }
 
