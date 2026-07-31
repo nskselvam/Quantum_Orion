@@ -3,6 +3,8 @@ from pathlib import Path
 import sys
 from typing import Any
 
+from .allocation import QuantumAllocationResult, solve_quantum_route_allocation
+
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(PROJECT_ROOT) not in sys.path:
@@ -18,6 +20,15 @@ class QuantumSolution:
     score: float
     backend: str
     payload: dict[str, Any]
+
+
+@dataclass
+class QuantumAllocationSolution:
+    status: str
+    backend: str
+    vehicle_count: int
+    routes: list[dict[str, Any]]
+    metrics: dict[str, float]
 
 
 def solve_qubo(route_id: str, payload: dict[str, Any]) -> QuantumSolution:
@@ -43,4 +54,20 @@ def solve_qubo(route_id: str, payload: dict[str, Any]) -> QuantumSolution:
         score=result.score,
         backend=result.backend,
         payload=result.payload,
+    )
+
+
+def solve_allocation_qubo(candidates: list[dict[str, Any]], vehicle_count: int, *, seed: int = 42, num_reads: int = 128) -> QuantumAllocationSolution:
+    result: QuantumAllocationResult = solve_quantum_route_allocation(
+        candidates,
+        vehicle_count,
+        seed=seed,
+        num_reads=num_reads,
+    )
+    return QuantumAllocationSolution(
+        status=result.status,
+        backend=result.backend,
+        vehicle_count=result.vehicle_count,
+        routes=result.routes,
+        metrics=result.metrics,
     )

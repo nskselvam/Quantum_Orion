@@ -5,7 +5,18 @@ from rest_framework.views import APIView
 
 from .models import SystemSnapshot
 from .serializers import SystemSnapshotSerializer
-from .services import build_comparison_payload, get_dependency_status, run_quantum_route_payload
+from .services import (
+    build_backend_routes_payload,
+    build_backend_simulation_snapshot,
+    build_comparison_payload,
+    get_backend_statistics_payload,
+    get_dependency_status,
+    get_latest_road_snapshots,
+    get_latest_route_request_payload,
+    get_latest_traffic_snapshot,
+    get_latest_vehicle_snapshots,
+    run_quantum_route_payload,
+)
 
 
 class ApiRootView(APIView):
@@ -105,3 +116,85 @@ class ComparisonView(APIView):
             return Response({'service': 'api', 'status': 'error', 'message': str(exc)}, status=status.HTTP_400_BAD_REQUEST)
 
         return Response(payload, status=status.HTTP_200_OK)
+
+
+class SearchLocationView(APIView):
+    authentication_classes = []
+    permission_classes = []
+
+    def post(self, request):
+        query = str(request.data.get('query', '')).strip()
+        return Response({'service': 'routing', 'action': 'search', 'provider': 'nominatim', 'status': 'ready', 'query': query, 'results': []})
+
+
+class BackendRoutesView(APIView):
+    authentication_classes = []
+    permission_classes = []
+
+    def post(self, request):
+        return Response(build_backend_routes_payload(request.data), status=status.HTTP_200_OK)
+
+
+class BackendSimulationStartView(APIView):
+    authentication_classes = []
+    permission_classes = []
+
+    def post(self, request):
+        return Response(build_backend_simulation_snapshot(request.data), status=status.HTTP_200_OK)
+
+
+class BackendSimulationStopView(APIView):
+    authentication_classes = []
+    permission_classes = []
+
+    def post(self, _request):
+        return Response({'service': 'routing', 'status': 'stopped'})
+
+
+class BackendVehiclesView(APIView):
+    authentication_classes = []
+    permission_classes = []
+
+    def get(self, _request):
+        return Response(get_latest_vehicle_snapshots())
+
+
+class BackendRoadsView(APIView):
+    authentication_classes = []
+    permission_classes = []
+
+    def get(self, _request):
+        return Response(get_latest_road_snapshots())
+
+
+class BackendTrafficView(APIView):
+    authentication_classes = []
+    permission_classes = []
+
+    def get(self, _request):
+        snapshot = get_latest_traffic_snapshot()
+        return Response(snapshot or {'status': 'empty'})
+
+
+class BackendStatisticsView(APIView):
+    authentication_classes = []
+    permission_classes = []
+
+    def get(self, _request):
+        return Response(get_backend_statistics_payload())
+
+
+class ClassicalRouteView(APIView):
+    authentication_classes = []
+    permission_classes = []
+
+    def get(self, request):
+        return Response(build_comparison_payload(request.query_params or request.data))
+
+
+class QuantumRouteAliasView(APIView):
+    authentication_classes = []
+    permission_classes = []
+
+    def get(self, _request):
+        return Response(get_latest_route_request_payload())

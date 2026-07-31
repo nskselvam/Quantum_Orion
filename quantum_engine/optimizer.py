@@ -86,6 +86,22 @@ def _local_refine(model, initial_spins: list[int]) -> AnnealingResult:
 
 def _select_backend(route_mode: str, problem: QuboProblem, ising_model) -> tuple[str, AnnealingResult, dict[str, Any]]:
     normalized_mode = route_mode.lower().strip()
+    if normalized_mode == 'qaoa':
+        adapter_result = solve_qiskit(QuboProblem(
+            route_id=problem.route_id,
+            graph_nodes=problem.graph_nodes,
+            graph_edges=problem.graph_edges,
+            distance_meters=problem.distance_meters,
+            travel_time_seconds=problem.travel_time_seconds,
+            congestion_score=problem.congestion_score,
+            traffic_multiplier=problem.traffic_multiplier,
+            route_mode='qaoa',
+            metadata=problem.metadata,
+        ))
+        return adapter_result.backend, adapter_result.annealing_result, {
+            'strategy': 'qaoa-adapter',
+        }
+
     if normalized_mode == 'qiskit':
         adapter_result = solve_qiskit(problem)
         return adapter_result.backend, adapter_result.annealing_result, {

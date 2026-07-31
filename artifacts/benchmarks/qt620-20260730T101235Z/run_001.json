@@ -1,0 +1,910 @@
+{
+  "service": "api",
+  "status": "ok",
+  "timestamp": "2026-07-30T10:12:43.920856",
+  "comparison": {
+    "num_vehicles": 10,
+    "origin": {
+      "latitude": 13.0815,
+      "longitude": 80.2745
+    },
+    "destination": {
+      "latitude": 13.0908,
+      "longitude": 80.2862
+    },
+    "results": [
+      {
+        "mode": "classical",
+        "vehicle_routes": [
+          {
+            "vehicle_id": "V01",
+            "route_id": "city-route-1",
+            "backend": "or-tools-cbc",
+            "distance_meters": 852.79,
+            "travel_time_seconds": 96.52,
+            "congestion_score": 0.5882,
+            "overlap_ratio": 0.4091,
+            "estimated_delay_minutes": 1.07,
+            "emission_co2_kg": 0.211,
+            "route_score": 0.6469
+          },
+          {
+            "vehicle_id": "V02",
+            "route_id": "city-route-1",
+            "backend": "or-tools-cbc",
+            "distance_meters": 865.98,
+            "travel_time_seconds": 98.01,
+            "congestion_score": 0.5882,
+            "overlap_ratio": 0.4091,
+            "estimated_delay_minutes": 1.08,
+            "emission_co2_kg": 0.214,
+            "route_score": 0.6466
+          },
+          {
+            "vehicle_id": "V03",
+            "route_id": "city-route-1",
+            "backend": "or-tools-cbc",
+            "distance_meters": 879.17,
+            "travel_time_seconds": 99.5,
+            "congestion_score": 0.5882,
+            "overlap_ratio": 0.4091,
+            "estimated_delay_minutes": 1.1,
+            "emission_co2_kg": 0.217,
+            "route_score": 0.6463
+          },
+          {
+            "vehicle_id": "V04",
+            "route_id": "city-route-2",
+            "backend": "or-tools-cbc",
+            "distance_meters": 781.2,
+            "travel_time_seconds": 98.12,
+            "congestion_score": 0.6397,
+            "overlap_ratio": 0.5564,
+            "estimated_delay_minutes": 1.14,
+            "emission_co2_kg": 0.196,
+            "route_score": 0.6004
+          },
+          {
+            "vehicle_id": "V05",
+            "route_id": "city-route-2",
+            "backend": "or-tools-cbc",
+            "distance_meters": 793.28,
+            "travel_time_seconds": 99.63,
+            "congestion_score": 0.6397,
+            "overlap_ratio": 0.5564,
+            "estimated_delay_minutes": 1.16,
+            "emission_co2_kg": 0.199,
+            "route_score": 0.6001
+          },
+          {
+            "vehicle_id": "V06",
+            "route_id": "city-route-2",
+            "backend": "or-tools-cbc",
+            "distance_meters": 805.36,
+            "travel_time_seconds": 101.15,
+            "congestion_score": 0.6397,
+            "overlap_ratio": 0.5564,
+            "estimated_delay_minutes": 1.17,
+            "emission_co2_kg": 0.202,
+            "route_score": 0.5999
+          },
+          {
+            "vehicle_id": "V07",
+            "route_id": "city-route-3",
+            "backend": "or-tools-cbc",
+            "distance_meters": 781.2,
+            "travel_time_seconds": 96.72,
+            "congestion_score": 0.5874,
+            "overlap_ratio": 0.6212,
+            "estimated_delay_minutes": 1.07,
+            "emission_co2_kg": 0.193,
+            "route_score": 0.5983
+          },
+          {
+            "vehicle_id": "V08",
+            "route_id": "city-route-3",
+            "backend": "or-tools-cbc",
+            "distance_meters": 793.28,
+            "travel_time_seconds": 98.21,
+            "congestion_score": 0.5874,
+            "overlap_ratio": 0.6212,
+            "estimated_delay_minutes": 1.08,
+            "emission_co2_kg": 0.196,
+            "route_score": 0.598
+          },
+          {
+            "vehicle_id": "V09",
+            "route_id": "city-route-4",
+            "backend": "or-tools-cbc",
+            "distance_meters": 781.2,
+            "travel_time_seconds": 96.54,
+            "congestion_score": 0.5807,
+            "overlap_ratio": 0.6019,
+            "estimated_delay_minutes": 1.06,
+            "emission_co2_kg": 0.193,
+            "route_score": 0.6046
+          },
+          {
+            "vehicle_id": "V10",
+            "route_id": "city-route-4",
+            "backend": "or-tools-cbc",
+            "distance_meters": 793.28,
+            "travel_time_seconds": 98.03,
+            "congestion_score": 0.5807,
+            "overlap_ratio": 0.6019,
+            "estimated_delay_minutes": 1.07,
+            "emission_co2_kg": 0.196,
+            "route_score": 0.6043
+          }
+        ],
+        "metrics": {
+          "total_distance_meters": 8126.74,
+          "total_travel_time_seconds": 982.43,
+          "average_congestion_score": 0.602,
+          "average_overlap_ratio": 0.5343,
+          "total_emissions_co2_kg": 2.017,
+          "average_delay_minutes": 1.1,
+          "average_route_score": 0.6145,
+          "efficiency_score": 0.5216
+        },
+        "route_preview": {
+          "route_id": "city-route-1",
+          "mode": "classical",
+          "coordinates": [
+            {
+              "latitude": 13.0813,
+              "longitude": 80.2748
+            },
+            {
+              "latitude": 13.0813,
+              "longitude": 80.276
+            },
+            {
+              "latitude": 13.0813,
+              "longitude": 80.2772
+            },
+            {
+              "latitude": 13.0824,
+              "longitude": 80.2772
+            },
+            {
+              "latitude": 13.0835,
+              "longitude": 80.2772
+            },
+            {
+              "latitude": 13.0846,
+              "longitude": 80.2772
+            },
+            {
+              "latitude": 13.0846,
+              "longitude": 80.27839999999999
+            },
+            {
+              "latitude": 13.085700000000001,
+              "longitude": 80.27839999999999
+            }
+          ],
+          "distance_meters": 879.17,
+          "travel_time_seconds": 83.33,
+          "eta_seconds": 93.43,
+          "congestion_score": 0.4041,
+          "quantum_backend": "simulated-annealing",
+          "quantum_score": 0.7452
+        },
+        "allocation": [
+          {
+            "route_id": "city-route-1",
+            "allocated_vehicles": 3,
+            "duration_seconds": 83.33,
+            "distance_meters": 879.17,
+            "overlap_score": 0.4091,
+            "load_ratio": 0.3
+          },
+          {
+            "route_id": "city-route-2",
+            "allocated_vehicles": 3,
+            "duration_seconds": 83.52,
+            "distance_meters": 805.36,
+            "overlap_score": 0.5564,
+            "load_ratio": 0.3
+          },
+          {
+            "route_id": "city-route-3",
+            "allocated_vehicles": 2,
+            "duration_seconds": 83.52,
+            "distance_meters": 805.36,
+            "overlap_score": 0.6212,
+            "load_ratio": 0.2
+          },
+          {
+            "route_id": "city-route-4",
+            "allocated_vehicles": 2,
+            "duration_seconds": 83.52,
+            "distance_meters": 805.36,
+            "overlap_score": 0.6019,
+            "load_ratio": 0.2
+          }
+        ],
+        "rank": 3
+      },
+      {
+        "mode": "hybrid",
+        "vehicle_routes": [
+          {
+            "vehicle_id": "V01",
+            "route_id": "city-route-1",
+            "backend": "hybrid(deterministic-quantum-fallback+or-tools-cbc)",
+            "distance_meters": 852.79,
+            "travel_time_seconds": 94.64,
+            "congestion_score": 0.5176,
+            "overlap_ratio": 0.4091,
+            "estimated_delay_minutes": 0.97,
+            "emission_co2_kg": 0.207,
+            "route_score": 0.6648
+          },
+          {
+            "vehicle_id": "V02",
+            "route_id": "city-route-1",
+            "backend": "hybrid(deterministic-quantum-fallback+or-tools-cbc)",
+            "distance_meters": 865.98,
+            "travel_time_seconds": 96.1,
+            "congestion_score": 0.5176,
+            "overlap_ratio": 0.4091,
+            "estimated_delay_minutes": 0.99,
+            "emission_co2_kg": 0.21,
+            "route_score": 0.6646
+          },
+          {
+            "vehicle_id": "V03",
+            "route_id": "city-route-1",
+            "backend": "hybrid(deterministic-quantum-fallback+or-tools-cbc)",
+            "distance_meters": 879.17,
+            "travel_time_seconds": 97.56,
+            "congestion_score": 0.5176,
+            "overlap_ratio": 0.4091,
+            "estimated_delay_minutes": 1.0,
+            "emission_co2_kg": 0.213,
+            "route_score": 0.6643
+          },
+          {
+            "vehicle_id": "V04",
+            "route_id": "city-route-2",
+            "backend": "hybrid(deterministic-quantum-fallback+or-tools-cbc)",
+            "distance_meters": 781.2,
+            "travel_time_seconds": 96.07,
+            "congestion_score": 0.563,
+            "overlap_ratio": 0.5564,
+            "estimated_delay_minutes": 1.03,
+            "emission_co2_kg": 0.192,
+            "route_score": 0.6198
+          },
+          {
+            "vehicle_id": "V05",
+            "route_id": "city-route-2",
+            "backend": "hybrid(deterministic-quantum-fallback+or-tools-cbc)",
+            "distance_meters": 793.28,
+            "travel_time_seconds": 97.55,
+            "congestion_score": 0.563,
+            "overlap_ratio": 0.5564,
+            "estimated_delay_minutes": 1.05,
+            "emission_co2_kg": 0.195,
+            "route_score": 0.6196
+          },
+          {
+            "vehicle_id": "V06",
+            "route_id": "city-route-2",
+            "backend": "hybrid(deterministic-quantum-fallback+or-tools-cbc)",
+            "distance_meters": 805.36,
+            "travel_time_seconds": 99.04,
+            "congestion_score": 0.563,
+            "overlap_ratio": 0.5564,
+            "estimated_delay_minutes": 1.07,
+            "emission_co2_kg": 0.198,
+            "route_score": 0.6194
+          },
+          {
+            "vehicle_id": "V07",
+            "route_id": "city-route-3",
+            "backend": "hybrid(deterministic-quantum-fallback+or-tools-cbc)",
+            "distance_meters": 781.2,
+            "travel_time_seconds": 94.83,
+            "congestion_score": 0.5169,
+            "overlap_ratio": 0.6212,
+            "estimated_delay_minutes": 0.97,
+            "emission_co2_kg": 0.189,
+            "route_score": 0.6162
+          },
+          {
+            "vehicle_id": "V08",
+            "route_id": "city-route-3",
+            "backend": "hybrid(deterministic-quantum-fallback+or-tools-cbc)",
+            "distance_meters": 793.28,
+            "travel_time_seconds": 96.3,
+            "congestion_score": 0.5169,
+            "overlap_ratio": 0.6212,
+            "estimated_delay_minutes": 0.99,
+            "emission_co2_kg": 0.192,
+            "route_score": 0.6159
+          },
+          {
+            "vehicle_id": "V09",
+            "route_id": "city-route-4",
+            "backend": "hybrid(deterministic-quantum-fallback+or-tools-cbc)",
+            "distance_meters": 781.2,
+            "travel_time_seconds": 94.68,
+            "congestion_score": 0.511,
+            "overlap_ratio": 0.6019,
+            "estimated_delay_minutes": 0.97,
+            "emission_co2_kg": 0.189,
+            "route_score": 0.6223
+          },
+          {
+            "vehicle_id": "V10",
+            "route_id": "city-route-4",
+            "backend": "hybrid(deterministic-quantum-fallback+or-tools-cbc)",
+            "distance_meters": 793.28,
+            "travel_time_seconds": 96.14,
+            "congestion_score": 0.511,
+            "overlap_ratio": 0.6019,
+            "estimated_delay_minutes": 0.98,
+            "emission_co2_kg": 0.192,
+            "route_score": 0.622
+          }
+        ],
+        "metrics": {
+          "total_distance_meters": 8126.74,
+          "total_travel_time_seconds": 962.91,
+          "average_congestion_score": 0.5298,
+          "average_overlap_ratio": 0.5343,
+          "total_emissions_co2_kg": 1.977,
+          "average_delay_minutes": 1.0,
+          "average_route_score": 0.6329,
+          "efficiency_score": 0.5476
+        },
+        "route_preview": {
+          "route_id": "city-route-1",
+          "mode": "hybrid",
+          "coordinates": [
+            {
+              "latitude": 13.0813,
+              "longitude": 80.2748
+            },
+            {
+              "latitude": 13.0813,
+              "longitude": 80.276
+            },
+            {
+              "latitude": 13.0813,
+              "longitude": 80.2772
+            },
+            {
+              "latitude": 13.0824,
+              "longitude": 80.2772
+            },
+            {
+              "latitude": 13.0835,
+              "longitude": 80.2772
+            },
+            {
+              "latitude": 13.0846,
+              "longitude": 80.2772
+            },
+            {
+              "latitude": 13.0846,
+              "longitude": 80.27839999999999
+            },
+            {
+              "latitude": 13.085700000000001,
+              "longitude": 80.27839999999999
+            }
+          ],
+          "distance_meters": 879.17,
+          "travel_time_seconds": 83.33,
+          "eta_seconds": 93.43,
+          "congestion_score": 0.4041,
+          "quantum_backend": "simulated-annealing",
+          "quantum_score": 0.7452
+        },
+        "allocation": [
+          {
+            "route_id": "city-route-1",
+            "allocated_vehicles": 3
+          },
+          {
+            "route_id": "city-route-2",
+            "allocated_vehicles": 3
+          },
+          {
+            "route_id": "city-route-3",
+            "allocated_vehicles": 2
+          },
+          {
+            "route_id": "city-route-4",
+            "allocated_vehicles": 2
+          }
+        ],
+        "rank": 1
+      },
+      {
+        "mode": "quantum",
+        "vehicle_routes": [
+          {
+            "vehicle_id": "V01",
+            "route_id": "city-route-1",
+            "backend": "deterministic-quantum-fallback",
+            "distance_meters": 852.79,
+            "travel_time_seconds": 95.26,
+            "congestion_score": 0.5411,
+            "overlap_ratio": 0.4091,
+            "estimated_delay_minutes": 1.0,
+            "emission_co2_kg": 0.208,
+            "route_score": 0.6588
+          },
+          {
+            "vehicle_id": "V02",
+            "route_id": "city-route-1",
+            "backend": "deterministic-quantum-fallback",
+            "distance_meters": 865.98,
+            "travel_time_seconds": 96.74,
+            "congestion_score": 0.5411,
+            "overlap_ratio": 0.4091,
+            "estimated_delay_minutes": 1.02,
+            "emission_co2_kg": 0.211,
+            "route_score": 0.6586
+          },
+          {
+            "vehicle_id": "V03",
+            "route_id": "city-route-1",
+            "backend": "deterministic-quantum-fallback",
+            "distance_meters": 879.17,
+            "travel_time_seconds": 98.21,
+            "congestion_score": 0.5411,
+            "overlap_ratio": 0.4091,
+            "estimated_delay_minutes": 1.03,
+            "emission_co2_kg": 0.215,
+            "route_score": 0.6583
+          },
+          {
+            "vehicle_id": "V04",
+            "route_id": "city-route-2",
+            "backend": "deterministic-quantum-fallback",
+            "distance_meters": 781.2,
+            "travel_time_seconds": 96.75,
+            "congestion_score": 0.5886,
+            "overlap_ratio": 0.5564,
+            "estimated_delay_minutes": 1.07,
+            "emission_co2_kg": 0.193,
+            "route_score": 0.6134
+          },
+          {
+            "vehicle_id": "V05",
+            "route_id": "city-route-2",
+            "backend": "deterministic-quantum-fallback",
+            "distance_meters": 793.28,
+            "travel_time_seconds": 98.25,
+            "congestion_score": 0.5886,
+            "overlap_ratio": 0.5564,
+            "estimated_delay_minutes": 1.08,
+            "emission_co2_kg": 0.196,
+            "route_score": 0.6131
+          },
+          {
+            "vehicle_id": "V06",
+            "route_id": "city-route-2",
+            "backend": "deterministic-quantum-fallback",
+            "distance_meters": 805.36,
+            "travel_time_seconds": 99.74,
+            "congestion_score": 0.5886,
+            "overlap_ratio": 0.5564,
+            "estimated_delay_minutes": 1.1,
+            "emission_co2_kg": 0.199,
+            "route_score": 0.6129
+          },
+          {
+            "vehicle_id": "V07",
+            "route_id": "city-route-3",
+            "backend": "deterministic-quantum-fallback",
+            "distance_meters": 781.2,
+            "travel_time_seconds": 95.46,
+            "congestion_score": 0.5404,
+            "overlap_ratio": 0.6212,
+            "estimated_delay_minutes": 1.0,
+            "emission_co2_kg": 0.191,
+            "route_score": 0.6102
+          },
+          {
+            "vehicle_id": "V08",
+            "route_id": "city-route-3",
+            "backend": "deterministic-quantum-fallback",
+            "distance_meters": 793.28,
+            "travel_time_seconds": 96.94,
+            "congestion_score": 0.5404,
+            "overlap_ratio": 0.6212,
+            "estimated_delay_minutes": 1.02,
+            "emission_co2_kg": 0.194,
+            "route_score": 0.61
+          },
+          {
+            "vehicle_id": "V09",
+            "route_id": "city-route-4",
+            "backend": "deterministic-quantum-fallback",
+            "distance_meters": 781.2,
+            "travel_time_seconds": 95.3,
+            "congestion_score": 0.5342,
+            "overlap_ratio": 0.6019,
+            "estimated_delay_minutes": 1.0,
+            "emission_co2_kg": 0.19,
+            "route_score": 0.6164
+          },
+          {
+            "vehicle_id": "V10",
+            "route_id": "city-route-4",
+            "backend": "deterministic-quantum-fallback",
+            "distance_meters": 793.28,
+            "travel_time_seconds": 96.77,
+            "congestion_score": 0.5342,
+            "overlap_ratio": 0.6019,
+            "estimated_delay_minutes": 1.01,
+            "emission_co2_kg": 0.193,
+            "route_score": 0.6161
+          }
+        ],
+        "metrics": {
+          "total_distance_meters": 8126.74,
+          "total_travel_time_seconds": 969.42,
+          "average_congestion_score": 0.5538,
+          "average_overlap_ratio": 0.5343,
+          "total_emissions_co2_kg": 1.99,
+          "average_delay_minutes": 1.03,
+          "average_route_score": 0.6268,
+          "efficiency_score": 0.5389
+        },
+        "route_preview": {
+          "route_id": "city-route-1",
+          "mode": "quantum",
+          "coordinates": [
+            {
+              "latitude": 13.0813,
+              "longitude": 80.2748
+            },
+            {
+              "latitude": 13.0813,
+              "longitude": 80.276
+            },
+            {
+              "latitude": 13.0813,
+              "longitude": 80.2772
+            },
+            {
+              "latitude": 13.0824,
+              "longitude": 80.2772
+            },
+            {
+              "latitude": 13.0835,
+              "longitude": 80.2772
+            },
+            {
+              "latitude": 13.0846,
+              "longitude": 80.2772
+            },
+            {
+              "latitude": 13.0846,
+              "longitude": 80.27839999999999
+            },
+            {
+              "latitude": 13.085700000000001,
+              "longitude": 80.27839999999999
+            }
+          ],
+          "distance_meters": 879.17,
+          "travel_time_seconds": 83.33,
+          "eta_seconds": 93.43,
+          "congestion_score": 0.4041,
+          "quantum_backend": "simulated-annealing",
+          "quantum_score": 0.7452
+        },
+        "allocation": [
+          {
+            "route_id": "city-route-1",
+            "allocated_vehicles": 3,
+            "duration_seconds": 83.33,
+            "distance_meters": 879.17,
+            "overlap_score": 0.4091,
+            "load_ratio": 0.3
+          },
+          {
+            "route_id": "city-route-2",
+            "allocated_vehicles": 3,
+            "duration_seconds": 83.52,
+            "distance_meters": 805.36,
+            "overlap_score": 0.5564,
+            "load_ratio": 0.3
+          },
+          {
+            "route_id": "city-route-3",
+            "allocated_vehicles": 2,
+            "duration_seconds": 83.52,
+            "distance_meters": 805.36,
+            "overlap_score": 0.6212,
+            "load_ratio": 0.2
+          },
+          {
+            "route_id": "city-route-4",
+            "allocated_vehicles": 2,
+            "duration_seconds": 83.52,
+            "distance_meters": 805.36,
+            "overlap_score": 0.6019,
+            "load_ratio": 0.2
+          }
+        ],
+        "rank": 2
+      }
+    ],
+    "mode_routes": {
+      "classical": {
+        "route_id": "city-route-1",
+        "mode": "classical",
+        "coordinates": [
+          {
+            "latitude": 13.0813,
+            "longitude": 80.2748
+          },
+          {
+            "latitude": 13.0813,
+            "longitude": 80.276
+          },
+          {
+            "latitude": 13.0813,
+            "longitude": 80.2772
+          },
+          {
+            "latitude": 13.0824,
+            "longitude": 80.2772
+          },
+          {
+            "latitude": 13.0835,
+            "longitude": 80.2772
+          },
+          {
+            "latitude": 13.0846,
+            "longitude": 80.2772
+          },
+          {
+            "latitude": 13.0846,
+            "longitude": 80.27839999999999
+          },
+          {
+            "latitude": 13.085700000000001,
+            "longitude": 80.27839999999999
+          }
+        ],
+        "distance_meters": 879.17,
+        "travel_time_seconds": 83.33,
+        "eta_seconds": 93.43,
+        "congestion_score": 0.4041,
+        "quantum_backend": "simulated-annealing",
+        "quantum_score": 0.7452
+      },
+      "hybrid": {
+        "route_id": "city-route-1",
+        "mode": "hybrid",
+        "coordinates": [
+          {
+            "latitude": 13.0813,
+            "longitude": 80.2748
+          },
+          {
+            "latitude": 13.0813,
+            "longitude": 80.276
+          },
+          {
+            "latitude": 13.0813,
+            "longitude": 80.2772
+          },
+          {
+            "latitude": 13.0824,
+            "longitude": 80.2772
+          },
+          {
+            "latitude": 13.0835,
+            "longitude": 80.2772
+          },
+          {
+            "latitude": 13.0846,
+            "longitude": 80.2772
+          },
+          {
+            "latitude": 13.0846,
+            "longitude": 80.27839999999999
+          },
+          {
+            "latitude": 13.085700000000001,
+            "longitude": 80.27839999999999
+          }
+        ],
+        "distance_meters": 879.17,
+        "travel_time_seconds": 83.33,
+        "eta_seconds": 93.43,
+        "congestion_score": 0.4041,
+        "quantum_backend": "simulated-annealing",
+        "quantum_score": 0.7452
+      },
+      "quantum": {
+        "route_id": "city-route-1",
+        "mode": "quantum",
+        "coordinates": [
+          {
+            "latitude": 13.0813,
+            "longitude": 80.2748
+          },
+          {
+            "latitude": 13.0813,
+            "longitude": 80.276
+          },
+          {
+            "latitude": 13.0813,
+            "longitude": 80.2772
+          },
+          {
+            "latitude": 13.0824,
+            "longitude": 80.2772
+          },
+          {
+            "latitude": 13.0835,
+            "longitude": 80.2772
+          },
+          {
+            "latitude": 13.0846,
+            "longitude": 80.2772
+          },
+          {
+            "latitude": 13.0846,
+            "longitude": 80.27839999999999
+          },
+          {
+            "latitude": 13.085700000000001,
+            "longitude": 80.27839999999999
+          }
+        ],
+        "distance_meters": 879.17,
+        "travel_time_seconds": 83.33,
+        "eta_seconds": 93.43,
+        "congestion_score": 0.4041,
+        "quantum_backend": "simulated-annealing",
+        "quantum_score": 0.7452
+      }
+    },
+    "rankings": {
+      "1": "hybrid",
+      "2": "quantum",
+      "3": "classical"
+    },
+    "hybrid_advantages": {
+      "vs_classical": {
+        "travel_time_saved_seconds": 19.52,
+        "congestion_improvement": 0.0722,
+        "overlap_reduction": 0.0,
+        "emissions_saved_kg": 0.04
+      },
+      "vs_quantum": {
+        "consistency": "Better stability (hybrid combines deterministic + quantum)",
+        "reliability": "Guaranteed classical fallback if quantum fails",
+        "real_world_applicability": "Proven OR-Tools + C++ + quantum ensemble"
+      }
+    },
+    "assignment_instance": {
+      "vehicle_count": 10,
+      "seed": 20260730,
+      "city_graph": {
+        "name": "Chennai Core Grid",
+        "node_count": 324,
+        "edge_count": 1340,
+        "source": "/Users/sudharsans/Quantum_Orion/backend/traffic_os/chennai_city_graph.json"
+      },
+      "source_node": "N13_14",
+      "target_node": "N17_17",
+      "candidate_count": 4,
+      "candidates": [
+        {
+          "route_id": "city-route-1",
+          "distance_meters": 879.17,
+          "duration_seconds": 83.33,
+          "overlap_score": 0.4091
+        },
+        {
+          "route_id": "city-route-2",
+          "distance_meters": 805.36,
+          "duration_seconds": 83.52,
+          "overlap_score": 0.5564
+        },
+        {
+          "route_id": "city-route-3",
+          "distance_meters": 805.36,
+          "duration_seconds": 83.52,
+          "overlap_score": 0.6212
+        },
+        {
+          "route_id": "city-route-4",
+          "distance_meters": 805.36,
+          "duration_seconds": 83.52,
+          "overlap_score": 0.6019
+        }
+      ]
+    },
+    "dependency_status": {
+      "cpp": {
+        "path": "/Users/sudharsans/Quantum_Orion/cpp_engine/build/quantum_orion_route_cli",
+        "available": true
+      },
+      "ml": {
+        "path": "/Users/sudharsans/Quantum_Orion/ml_engine/build/quantum_orion_ml_predictor",
+        "available": true
+      },
+      "quantum": {
+        "path": "python-package",
+        "available": true
+      }
+    },
+    "problem_formulation": {
+      "model": "QUBO route-assignment objective converted to Ising",
+      "decision_variables": "route-vehicle assignment binary variables",
+      "objective_terms": [
+        "travel time minimization",
+        "congestion minimization",
+        "road-segment overlap minimization",
+        "emissions proxy minimization"
+      ],
+      "constraints": [
+        "each vehicle assigned to one route",
+        "load balancing across route alternatives"
+      ]
+    },
+    "classical_baseline": {
+      "method": "OR-Tools CBC mixed-integer optimization",
+      "comparators": [
+        "shortest-path candidate generation",
+        "load-balanced MILP proxy"
+      ],
+      "shared_instance": true
+    },
+    "quantum_implementation": {
+      "approach": "qaoa route scoring + quantum annealing assignment solver on shared candidate set",
+      "backend": "simulated-annealing",
+      "qubo_variables": 648,
+      "ising_terms_h": 648,
+      "ising_terms_j": 648,
+      "assignment_backend": "deterministic-quantum-fallback"
+    },
+    "evaluation_alignment": {
+      "problem_formulation": 25,
+      "quantum_implementation": 25,
+      "optimisation_performance": 20,
+      "comparison_with_classical": 15,
+      "visualization_ui": 5,
+      "presentation": 10
+    },
+    "performance_benchmark": {
+      "runs": 50,
+      "avg_time_ms": 3.5629,
+      "avg_iterations": 46,
+      "arg_height": 1.5413,
+      "avg_error": 0.0203,
+      "best_height": 1.5151,
+      "worst_height": 1.5675,
+      "global_min": 1.5151,
+      "success_rate_percent": 100.0,
+      "total_time_ms": 178.14
+    },
+    "recommendation": {
+      "winner": "hybrid",
+      "reason": "Hybrid achieved the highest composite efficiency score for this run.",
+      "key_metrics": {
+        "efficiency_score": 0.5476,
+        "travel_time": "963s",
+        "average_congestion": "0.5298",
+        "average_overlap": "0.5343",
+        "total_emissions": "1.98kg"
+      }
+    }
+  }
+}

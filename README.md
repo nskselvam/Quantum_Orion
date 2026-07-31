@@ -191,6 +191,12 @@ Future backend endpoints include:
 
 - Django REST Framework
 
+### TrafficOS Runtime
+
+- C++ microkernel-style runtime
+- Driver layer for Django integration
+- Closed-loop control execution (`routes -> simulation/start -> telemetry`) 
+
 ### High Performance Engine
 
 - C++
@@ -259,6 +265,15 @@ Quantum_Orion/
 │   ├── predictor.cpp
 │   └── model.bin
 
+├── os/
+│   └── trafficos/
+│       ├── src/
+│       │   ├── kernel/        # Traffic kernel orchestration
+│       │   ├── drivers/       # HTTP + Django drivers
+│       │   └── services/      # Closed-loop control service
+│       ├── CMakeLists.txt
+│       └── README.md
+
 ├── quantum_engine/
 │   ├── qubo/
 │   ├── ising/
@@ -305,3 +320,6 @@ React Native → Django API → C++ Route Engine → C++ ML Engine → Quantum E
 - 🚧 Hybrid comparison dashboard
 
 Quantum Orion demonstrates how classical optimization, machine learning, and quantum computing can be integrated into a single smart-city traffic management platform capable of solving complex routing problems in real time.
+
+
+cd /Users/sudharsans/Quantum_Orion/backend && source ../.venv/bin/activate && python manage.py runserver 0.0.0.0:8000
