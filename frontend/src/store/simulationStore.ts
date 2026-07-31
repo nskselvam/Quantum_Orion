@@ -91,15 +91,17 @@ export const useSimulationStore = create<SimulationStore>()((set) => ({
     })),
   updateVehiclePositions: (deltaSeconds: number) =>
     set((state) => {
-      const roadMidpoints = state.roads.map((road) => {
-        const start = road.coordinates[0];
-        const end = road.coordinates[road.coordinates.length - 1] ?? start;
-        return {
-          congestion: road.congestionPercentage,
-          latitude: (start.latitude + end.latitude) / 2,
-          longitude: (start.longitude + end.longitude) / 2,
-        };
-      });
+      const roadMidpoints = state.roads
+        .filter((road) => Array.isArray(road.coordinates) && road.coordinates.length > 0)
+        .map((road) => {
+          const start = road.coordinates[0];
+          const end = road.coordinates[road.coordinates.length - 1] ?? start;
+          return {
+            congestion: road.congestionPercentage,
+            latitude: (start.latitude + end.latitude) / 2,
+            longitude: (start.longitude + end.longitude) / 2,
+          };
+        });
 
       const getLocalCongestion = (latitude: number, longitude: number) => {
         if (!roadMidpoints.length) return 0.35;

@@ -81,6 +81,14 @@ function parseLatLng(raw: string): Coordinate | null {
   return { latitude, longitude };
 }
 
+function isCoordinate(value: Coordinate | null | undefined): value is Coordinate {
+  return !!value && Number.isFinite(value.latitude) && Number.isFinite(value.longitude);
+}
+
+function sanitizeCoordinates(points: Array<Coordinate | null | undefined> | undefined): Coordinate[] {
+  return Array.isArray(points) ? points.filter(isCoordinate) : [];
+}
+
 function modeRatios(mode: OptimizationMode) {
   if (mode === 'classical') return [1, 0, 0, 0, 0];
   if (mode === 'quantum') return [0.3, 0.24, 0.2, 0.16, 0.1];
@@ -105,7 +113,12 @@ function vehicleAllocation(routeCount: number, vehicleCount: number, mode: Optim
 }
 
 function buildLiveVehicles(routes: RouteLane[], mode: OptimizationMode, vehicleCount: number): Vehicle[] {
-  const validRoutes = routes.filter((route) => route.coordinates.length >= 2);
+  const validRoutes = routes
+    .map((route) => ({
+      ...route,
+      coordinates: sanitizeCoordinates(route.coordinates),
+    }))
+    .filter((route) => route.coordinates.length >= 2);
   if (!validRoutes.length) return [];
 
   const allocations = vehicleAllocation(validRoutes.length, vehicleCount, mode);
@@ -146,11 +159,13 @@ function buildLiveVehicles(routes: RouteLane[], mode: OptimizationMode, vehicleC
 function buildRoadStatsFromRoutes(routeCoordinateSets: Coordinate[][], mode: OptimizationMode, vehicleCount: number) {
   const uniqueSegments = new Map<string, { start: Coordinate; end: Coordinate; routeIndex: number; segmentIndex: number }>();
 
-  routeCoordinateSets.forEach((coordinates, routeIndex) => {
+  routeCoordinateSets.forEach((rawCoordinates, routeIndex) => {
+    const coordinates = sanitizeCoordinates(rawCoordinates);
     if (coordinates.length < 2) return;
     for (let segmentIndex = 0; segmentIndex < coordinates.length - 1; segmentIndex += 1) {
       const start = coordinates[segmentIndex];
       const end = coordinates[segmentIndex + 1];
+      if (!isCoordinate(start) || !isCoordinate(end)) continue;
 
       const forward = `${start.latitude.toFixed(6)},${start.longitude.toFixed(6)}->${end.latitude.toFixed(6)},${end.longitude.toFixed(6)}`;
       const reverse = `${end.latitude.toFixed(6)},${end.longitude.toFixed(6)}->${start.latitude.toFixed(6)},${start.longitude.toFixed(6)}`;
@@ -308,18 +323,37 @@ export default function HomeScreen() {
 
       const frontendRouteId = backend.routeId;
       const palette = ['#3B82F6', '#A855F7', '#14B8A6', '#F97316', '#22C55E'];
-      const mappedRoutes = osrmRoutes.map((route, index) => ({
-        id: `${frontendRouteId}-${index}`,
-        profile: route.profile ?? 'driving',
-        label: index === 0 ? 'Primary Route' : `Alternative Route ${index}`,
-        distanceMeters: route.summary.distanceMeters,
-        durationSeconds: route.summary.durationSeconds,
-        roadType: route.roadType ?? 'driving',
-        coordinates: route.coordinates,
-        color: palette[index % palette.length],
-      }));
+      const mappedRoutes = osrmRoutes
+        .map((route, index) => ({
+          id: `${frontendRouteId}-${index}`,
+          profile: route.profile ?? 'driving',
+          label: index === 0 ? 'Primary Route' : `Alternative Route ${index}`,
+          distanceMeters: route.summary.distanceMeters,
+          durationSeconds: route.summary.durationSeconds,
+          roadType: route.roadType ?? 'driving',
+          coordinates: sanitizeCoordinates(route.coordinates),
+          color: palette[index % palette.length],
+        }))
+        .filter((route) => route.coordinates.length >= 2);
 
-      const primaryCoordinates = mappedRoutes[0]?.coordinates ?? backend.coordinates;
+      const backendCoordinates = sanitizeCoordinates(backend.coordinates);
+      if (!mappedRoutes.length && backendCoordinates.length >= 2) {
+        mappedRoutes.push({
+          id: `${frontendRouteId}-0`,
+          profile: 'driving',
+          label: 'Primary Route',
+          distanceMeters: backend.cpp.distance_meters ?? 0,
+          durationSeconds: backend.etaSeconds ?? 0,
+          roadType: 'driving',
+          coordinates: backendCoordinates,
+          color: palette[0],
+        });
+      }
+
+      if (!mappedRoutes.length) {
+        throw new Error('Route data is missing coordinates from both OSRM and backend.');
+      }
+
       const routeCoordinateSets = mappedRoutes.map((route) => route.coordinates);
       const lanes: RouteLane[] = mappedRoutes.map((route) => ({
         id: route.id,

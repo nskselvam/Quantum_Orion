@@ -104,6 +104,16 @@ Options:
 - `--iso`: build ISO then boot
 - `--skip-data`: skip `db_exporter.js`
 
+## Auto-boot from ESP32 connection
+
+If you want the OS to boot automatically when the ESP32-S3 is plugged in, run the watcher on macOS:
+
+```bash
+bash /Users/sudharsans/Quantum_Orion/watch_esp32.sh
+```
+
+This watches for `/dev/cu.usbmodem*` and launches the Quantum Orion OS ISO in QEMU when the board is detected.
+
 ## Next kernel milestones
 
 1. Add GDT + IDT initialization

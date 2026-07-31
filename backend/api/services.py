@@ -231,7 +231,7 @@ def build_backend_simulation_snapshot(request_data: dict[str, Any]) -> dict[str,
     return {
         'simulationId': routes_payload['routeId'],
         'vehicles': VehicleSnapshotSerializer(vehicle_objects, many=True).data,
-        'roads': RoadSnapshotSerializer(road_objects, many=True).data,
+        'roads': road_snapshots,
         'traffic': SystemSnapshotSerializer(system_snapshot).data,
         'optimizationMode': mode,
     }
