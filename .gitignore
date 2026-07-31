@@ -45,3 +45,6 @@ compile_commands.json
 
 # macOS
 .DS_Store
+
+# Editor temp files
+*.swp
